@@ -81,7 +81,7 @@ Every subject has at least $35$ marks, but the total is $105$, which is less tha
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T16:01:51.804Z  
+**Submitted:** 2026-12-02T16:03:01.525Z  
 
 ```java
 import java.util.*;
@@ -92,11 +92,17 @@ class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
 	{
-		// your code goes here
+		Scanner sc = new Scanner(System.in);
+		int A = sc.nextInt();
+		int B = sc.nextInt();
+		int C = sc.nextInt();
 
+		if (A >= 35 && B >= 35 && C >= 35 && A + B + C >= 120)
+			System.out.println("PASS");
+		else
+			System.out.println("FAIL");
 	}
 }
-
 ```
 
 ---
