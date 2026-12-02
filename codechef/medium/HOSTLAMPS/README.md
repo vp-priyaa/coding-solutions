@@ -63,7 +63,7 @@ In the end, $3$ lamps are on.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T16:03:22.791Z  
+**Submitted:** 2026-12-02T16:03:53.673Z  
 
 ```java
 import java.util.*;
@@ -74,11 +74,34 @@ class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
 	{
-		// your code goes here
+		Scanner sc = new Scanner(System.in);
+		int T = sc.nextInt();
 
+		while (T-- > 0)
+		{
+			int N = sc.nextInt();
+			boolean[] lamps = new boolean[N + 1];
+
+			for (int k = 1; k <= N; k++)
+			{
+				for (int i = k; i <= N; i += k)
+					lamps[i] = !lamps[i];
+
+				if (lamps[k] && k + 1 <= N)
+					lamps[k + 1] = !lamps[k + 1];
+			}
+
+			int count = 0;
+			for (int i = 1; i <= N; i++)
+			{
+				if (lamps[i])
+					count++;
+			}
+
+			System.out.println(count);
+		}
 	}
 }
-
 ```
 
 ---
