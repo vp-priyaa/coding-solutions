@@ -71,7 +71,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T16:14:44.713Z  
+**Submitted:** 2026-12-02T16:11:02.506Z  
 
 ```java
 import java.util.*;
