@@ -74,7 +74,7 @@ Alice
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T16:05:40.120Z  
+**Submitted:** 2026-12-02T16:05:46.775Z  
 
 ```java
 import java.util.*;
