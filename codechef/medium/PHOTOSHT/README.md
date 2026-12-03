@@ -71,7 +71,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T16:11:02.506Z  
+**Submitted:** 2026-12-02T16:08:58.563Z  
 
 ```java
 import java.util.*;
@@ -82,19 +82,11 @@ class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
 	{
-		Scanner sc = new Scanner(System.in);
-		int T = sc.nextInt();
+		// your code goes here
 
-		while (T-- > 0)
-		{
-			int N = sc.nextInt();
-			int[] A = new int[N];
-
-			for (int i = 0; i < N; i++)
-				A[i] = sc.nextInt();
-		}
 	}
 }
+
 ```
 
 ---
