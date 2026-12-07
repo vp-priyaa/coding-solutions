@@ -32,7 +32,7 @@ Explanation: The characters in the two strings are not the same — some are mis
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T06:43:14.534Z  
+**Submitted:** 2026-12-07T06:49:10.615Z  
 
 ```java
 import java.util.*;
@@ -40,9 +40,7 @@ import java.util.*;
 class Solution {
     public static boolean areAnagrams(String s1, String s2) {
 
-        if (s1.length() != s2.length()) {
-            return false;
-        }
+       
 
         char[] a = s1.toCharArray();
         char[] b = s2.toCharArray();
