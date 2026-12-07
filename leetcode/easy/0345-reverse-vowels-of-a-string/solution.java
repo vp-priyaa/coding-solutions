@@ -9,17 +9,17 @@ class Solution {
 
         while (left < right) {
 
-            // Move left until vowel is found
+ 
             while (left < right && !isVowel(arr[left])) {
                 left++;
             }
 
-            // Move right until vowel is found
+   
             while (left < right && !isVowel(arr[right])) {
                 right--;
             }
 
-            // Swap vowels
+            
             char temp = arr[left];
             arr[left] = arr[right];
             arr[right] = temp;
