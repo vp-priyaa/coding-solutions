@@ -38,9 +38,9 @@ The vowels in `s` are `['I', 'e', 'e', 'A']`. On reversing the vowels, s becomes
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 81.98%)  
-**Memory:** 45.6 MB (beats 93.91%)  
-**Submitted:** 2026-12-07T08:56:14.990Z  
+**Runtime:** 2 ms (beats 99.89%)  
+**Memory:** 46.1 MB (beats 69.77%)  
+**Submitted:** 2026-12-07T09:06:23.819Z  
 
 ```java
 
@@ -54,17 +54,17 @@ class Solution {
 
         while (left < right) {
 
-            // Move left until vowel is found
+ 
             while (left < right && !isVowel(arr[left])) {
                 left++;
             }
 
-            // Move right until vowel is found
+   
             while (left < right && !isVowel(arr[right])) {
                 right--;
             }
 
-            // Swap vowels
+            
             char temp = arr[left];
             arr[left] = arr[right];
             arr[right] = temp;
