@@ -1,7 +1,6 @@
 import java.util.*;
 import java.lang.*;
 import java.io.*;
-
 class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
@@ -14,7 +13,7 @@ class Codechef
 			long[] key = new long[n];
 			for (int i = 0; i < n; i++) {
 				long a = readLong(in);
-				key[i] = a * 262144L + i;   // 262144 = 2^18 > 2*10^5, so index fits in the low bits
+				key[i] = a * 262144L + i;
 			}
 			Arrays.sort(key);
 			for (int i = 0; i < n; i++) {
