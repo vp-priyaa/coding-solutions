@@ -61,72 +61,133 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:04:08.315Z  
+**Submitted:** 2026-12-09T16:06:16.835Z  
 
 ```java
+
 import java.util.*;
-import java.lang.*;
-import java.io.*;
 
-class Codechef
-{
-	public static void main (String[] args) throws java.lang.Exception
-	{
-		DataInputStream in = new DataInputStream(new BufferedInputStream(System.in, 1 << 16));
-		int t = (int) readLong(in);
-		StringBuilder sb = new StringBuilder();
-		while (t-- > 0) {
-			int n = (int) readLong(in);
-			int m = (int) readLong(in);
-			int[] suf = new int[n + 2];          /
-			for (int i = 0; i < n; i++) suf[(int) readLong(in)]++;
-			for (int x = n - 1; x >= 1; x--) suf[x] += suf[x + 1];
+class Codechef {
+    public static void main(String[] args) {
 
-			int[] cntB = new int[n + 1];
-			for (int j = 0; j < m; j++) cntB[(int) readLong(in)]++;
-			int[] b = new int[m];
-			int idx = 0;
-			for (int v = n; v >= 1; v--)
-				for (int c = 0; c < cntB[v]; c++) b[idx++] = v;
-			long[] p = new long[m + 1];
-			for (int i = 0; i < m; i++) p[i + 1] = p[i] + b[i];
+        Scanner sc = new Scanner(System.in);
 
-			int best = Integer.MAX_VALUE;
+        int t = sc.nextInt();
 
-			
-			for (int k = 0; k <= m; k++) {
-				if (p[k] >= n) { best = Math.min(best, k); break; }
-			}
+        while (t > 0) {
 
-			for (int pos = 0; pos < m; pos++) {
-				if (pos > 0 && b[pos] == b[pos - 1]) continue; the same result
-				long r = suf[b[pos] + 1];
-				int lo = 0, hi = m - 1;
-				long fh = (hi <= pos) ? p[hi] : p[hi + 1] - b[pos];
-				if (fh < r) continue;
-				while (lo < hi) {
-					int mid = (lo + hi) >>> 1;
-					long f = (mid <= pos) ? p[mid] : p[mid + 1] - b[pos];
-					if (f >= r) hi = mid; else lo = mid + 1;
-				}
-				best = Math.min(best, 1 + lo);
-			}
-			sb.append(best == Integer.MAX_VALUE ? -1 : best).append('\n');
-		}
-		System.out.print(sb);
-	}
+            int n = sc.nextInt();
+            int m = sc.nextInt();
 
-	static long readLong(DataInputStream in) throws IOException {
-		int b = in.read();
-		while (b < '0' || b > '9') b = in.read();
-		long r = 0;
-		while (b >= '0' && b <= '9') {
-			r = r * 10 + (b - '0');
-			b = in.read();
-		}
-		return r;
-	}
+            int[] suffix = new int[n + 2];
+
+            for (int i = 0; i < n; i++) {
+                int x = sc.nextInt();
+                suffix[x]++;
+            }
+
+            for (int i = n - 1; i >= 1; i--) {
+                suffix[i] = suffix[i] + suffix[i + 1];
+            }
+
+            int[] frequency = new int[n + 1];
+
+            for (int i = 0; i < m; i++) {
+                int x = sc.nextInt();
+                frequency[x]++;
+            }
+
+            int[] power = new int[m];
+
+            int index = 0;
+
+            for (int i = n; i >= 1; i--) {
+
+                for (int j = 0; j < frequency[i]; j++) {
+
+                    power[index] = i;
+                    index++;
+                }
+            }
+
+            long[] prefix = new long[m + 1];
+
+            for (int i = 0; i < m; i++) {
+
+                prefix[i + 1] = prefix[i] + power[i];
+            }
+
+            int answer = Integer.MAX_VALUE;
+
+            for (int k = 0; k <= m; k++) {
+
+                if (prefix[k] >= n) {
+
+                    answer = k;
+                    break;
+                }
+            }
+
+            for (int pos = 0; pos < m; pos++) {
+
+                if (pos > 0 && power[pos] == power[pos - 1]) {
+                    continue;
+                }
+
+                long required = suffix[power[pos] + 1];
+
+                int low = 0;
+                int high = m - 1;
+
+                long maximum;
+
+                if (high <= pos) {
+                    maximum = prefix[high];
+                } else {
+                    maximum = prefix[high + 1] - power[pos];
+                }
+
+                if (maximum < required) {
+                    continue;
+                }
+
+                while (low < high) {
+
+                    int mid = (low + high) / 2;
+
+                    long sum;
+
+                    if (mid <= pos) {
+                        sum = prefix[mid];
+                    } else {
+                        sum = prefix[mid + 1] - power[pos];
+                    }
+
+                    if (sum >= required) {
+                        high = mid;
+                    } else {
+                        low = mid + 1;
+                    }
+                }
+
+                int total = 1 + low;
+
+                answer = Math.min(answer, total);
+            }
+
+            if (answer == Integer.MAX_VALUE) {
+                System.out.println(-1);
+            } else {
+                System.out.println(answer);
+            }
+
+            t--;
+        }
+
+        sc.close();
+    }
 }
+
 ```
 
 ---
