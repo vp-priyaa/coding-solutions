@@ -64,13 +64,12 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:40:20.079Z  
+**Submitted:** 2026-12-09T15:41:23.094Z  
 
 ```java
 import java.util.*;
 import java.lang.*;
 import java.io.*;
-
 class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
@@ -83,7 +82,7 @@ class Codechef
 			long[] key = new long[n];
 			for (int i = 0; i < n; i++) {
 				long a = readLong(in);
-				key[i] = a * 262144L + i;   // 262144 = 2^18 > 2*10^5, so index fits in the low bits
+				key[i] = a * 262144L + i;
 			}
 			Arrays.sort(key);
 			for (int i = 0; i < n; i++) {
