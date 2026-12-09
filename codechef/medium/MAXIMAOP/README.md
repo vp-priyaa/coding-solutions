@@ -61,12 +61,12 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:06:16.835Z  
+**Submitted:** 2026-12-09T16:06:19.939Z  
 
 ```java
-
 import java.util.*;
-
+import java.lang.*;
+import java.io.*;
 class Codechef {
     public static void main(String[] args) {
 
