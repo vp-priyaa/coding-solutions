@@ -54,7 +54,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:31:41.186Z  
+**Submitted:** 2026-12-09T15:38:32.309Z  
 
 ```java
 import java.util.*;
@@ -65,11 +65,21 @@ class Codechef
 {
 	public static void main (String[] args) throws java.lang.Exception
 	{
-		// your code goes here
-
+		Scanner sc = new Scanner(System.in);
+		int t = sc.nextInt();
+		while (t-- > 0) {
+			int n = sc.nextInt();
+			int min = Integer.MAX_VALUE;
+			int total = 0;
+			for (int i = 0; i < n; i++) {
+				int a = sc.nextInt();
+				if (a < min) min = a;
+				total += min;
+			}
+			System.out.println(total);
+		}
 	}
 }
-
 ```
 
 ---
