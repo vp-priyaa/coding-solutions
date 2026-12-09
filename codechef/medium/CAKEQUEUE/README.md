@@ -64,7 +64,7 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:41:23.094Z  
+**Submitted:** 2026-12-09T15:40:43.270Z  
 
 ```java
 import java.util.*;
