@@ -51,8 +51,8 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
 **Language:** Java  
 **Runtime:** 3 ms (beats 91.82%)  
-**Memory:** 43.9 MB (beats 56.06%)  
-**Submitted:** 2026-12-11T09:28:43.265Z  
+**Memory:** 43.4 MB (beats 94.87%)  
+**Submitted:** 2026-12-11T09:35:31.997Z  
 
 ```java
 
@@ -64,17 +64,14 @@ class Solution {
 
         while (left < right) {
 
-            // Skip special characters on left
             if (!Character.isLetterOrDigit(s.charAt(left))) {
                 left++;
             }
 
-            // Skip special characters on right
             else if (!Character.isLetterOrDigit(s.charAt(right))) {
                 right--;
             }
 
-            // Compare characters
             else {
 
                 if (Character.toLowerCase(s.charAt(left)) !=
