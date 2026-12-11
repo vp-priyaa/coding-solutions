@@ -7,17 +7,14 @@ class Solution {
 
         while (left < right) {
 
-            // Skip special characters on left
             if (!Character.isLetterOrDigit(s.charAt(left))) {
                 left++;
             }
 
-            // Skip special characters on right
             else if (!Character.isLetterOrDigit(s.charAt(right))) {
                 right--;
             }
 
-            // Compare characters
             else {
 
                 if (Character.toLowerCase(s.charAt(left)) !=
