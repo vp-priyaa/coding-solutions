@@ -1,22 +1,44 @@
 class Solution {
     public String longestPalindrome(String s) {
-        int max=0;
-        String smax = "";
 
-        for(int i=0;i<s.length();i++){
-            for(int j=i;j<s.length();j++){
-                String a = s.substring(i,j);
-                StringBuilder b = new  StringBuilder(a);
-                b.reverse();
+        int start = 0;
+        int max = 0;
 
-                if(a.equals(String.valueOf(b))){
-                    if(a.length()>max){
-                        max=a.length();
-                        smax = a;
-                    }
+        for (int i = 0; i < s.length(); i++) {
+
+            // Odd length palindrome
+            int left = i;
+            int right = i;
+
+            while (left >= 0 && right < s.length() &&
+                   s.charAt(left) == s.charAt(right)) {
+
+                if (right - left + 1 > max) {
+                    max = right - left + 1;
+                    start = left;
                 }
+
+                left--;
+                right++;
+            }
+
+            // Even length palindrome
+            left = i;
+            right = i + 1;
+
+            while (left >= 0 && right < s.length() &&
+                   s.charAt(left) == s.charAt(right)) {
+
+                if (right - left + 1 > max) {
+                    max = right - left + 1;
+                    start = left;
+                }
+
+                left--;
+                right++;
             }
         }
-        return smax;
+
+        return s.substring(start, start + max);
     }
 }
